@@ -4,6 +4,18 @@ All notable changes to this extension are documented here. The format follows [K
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-26
+
+### Fixed
+
+- Extension failed to activate (`vscode.chat.registerChatVariableResolver is not a function`), leaving every feature unavailable.
+- Language model tools were not registered when no file was open at startup.
+- A local log file is no longer bundled into the `.vsix`.
+
+### Removed
+
+- The `#timeTraveller.baseline`, `#timeTraveller.history`, and `#timeTraveller.commit` chat variables. They relied on a VS Code API that was never released as stable.
+
 ## [1.1.0] - 2026-11-14
 
 ### Added (Tier C)

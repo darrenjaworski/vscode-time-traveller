@@ -2,7 +2,7 @@
   "name": "vscode-time-traveller",
   "displayName": "Git Time Traveller",
   "description": "Pick any commit, branch, or stash as the gutter diff baseline, and ask @historian why a line changed.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "darrenjaworski",
   "author": "Darren Jaworski <darrenjaworski@gmail.com>",
   "license": "MIT",
@@ -403,20 +403,6 @@
             "description": "Summarize this file's history by a specific author (e.g. `/author Alice`)"
           }
         ]
-      }
-    ],
-    "chatVariables": [
-      {
-        "name": "timeTraveller.baseline",
-        "description": "Current diff baseline ref"
-      },
-      {
-        "name": "timeTraveller.history",
-        "description": "Recent commits on the active file"
-      },
-      {
-        "name": "timeTraveller.commit",
-        "description": "Currently selected History panel commit"
       }
     ],
     "languageModelTools": [

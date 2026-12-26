@@ -59,21 +59,6 @@ describe('extension activation', () => {
 		);
 	});
 
-	it('registers chat variable resolvers for baseline, history, and commit', () => {
-		const ctx = fakeContext();
-		activate(ctx);
-		expect(vscode.chat.registerChatVariableResolver).toHaveBeenCalledTimes(3);
-		expect(vscode.chat.registerChatVariableResolver).toHaveBeenCalledWith(
-			'timeTraveller.baseline',
-			expect.anything(),
-			expect.anything(),
-			expect.anything(),
-			expect.anything(),
-			expect.anything(),
-			expect.anything(),
-		);
-	});
-
 	it('registers language model tools when an editor is active', () => {
 		const ctx = fakeContext();
 		(vscode.window.activeTextEditor as unknown) = { document: { uri: 'file:///test.ts' } };
@@ -85,6 +70,16 @@ describe('extension activation', () => {
 			'timeTraveller_getCommitDetails',
 			expect.any(Object),
 		);
+	});
+
+	it('registers language model tools when no editor is open at startup', () => {
+		(vscode.window.activeTextEditor as unknown) = undefined;
+		(vscode.workspace as { workspaceFolders: unknown }).workspaceFolders = [
+			{ uri: { fsPath: '/workspace' } },
+		];
+		activate(fakeContext());
+		expect(vscode.lm.registerTool).toHaveBeenCalledTimes(6);
+		(vscode.workspace as { workspaceFolders: unknown }).workspaceFolders = undefined;
 	});
 
 	it('deactivate() is a safe noop', () => {

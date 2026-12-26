@@ -2,7 +2,6 @@ import * as vscode from 'vscode';
 import { BaselineStore } from './baseline';
 import { pickBaselineRef } from './baselinePicker';
 import { registerHistorianParticipant } from './chat';
-import { registerChatVariables } from './chatVariables';
 import { registerHunkCodeLens } from './codeLens';
 import { registerHistoryView } from './history/view';
 import { registerChangeHover } from './hover';
@@ -12,8 +11,6 @@ import { registerTools } from './tools/register';
 
 export function activate(context: vscode.ExtensionContext): void {
 	const baseline = new BaselineStore(context.workspaceState);
-
-	context.subscriptions.push(...registerChatVariables(baseline));
 
 	const quickDiff = new TimeTravellerQuickDiff(baseline);
 	context.subscriptions.push(
@@ -129,11 +126,11 @@ export function activate(context: vscode.ExtensionContext): void {
 	context.subscriptions.push(registerHistorianParticipant(baseline));
 
 	const editor = vscode.window.activeTextEditor;
-	if (editor) {
-		const workspaceFolder = vscode.workspace.getWorkspaceFolder(editor.document.uri);
-		if (workspaceFolder) {
-			context.subscriptions.push(...registerTools(workspaceFolder.uri.fsPath));
-		}
+	const toolFolder =
+		(editor && vscode.workspace.getWorkspaceFolder(editor.document.uri)) ??
+		vscode.workspace.workspaceFolders?.[0];
+	if (toolFolder) {
+		context.subscriptions.push(...registerTools(toolFolder.uri.fsPath));
 	}
 }
 

@@ -17,5 +17,6 @@ test/**
 CLAUDE.md
 ROADMAP.md
 *.vsix
+*.log
 coverage/**
 vitest.config.*
